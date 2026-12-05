@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Portfolio Folder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@600&family=Instrument+Sans:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#d9edf8;--ink:#4a3426;--line:#4a3426;--paper:#fffaf0;
+  --kraft:#c29365;--kraft-d:#96694a;
+  --matcha:#a9c18f;--matcha-d:#6f8f5a;
+  --blue:#a8cfe5;--blue-d:#6fa6c4;--blue-l:#e6f3fa;
+  --r:18px;--bw:2.5px;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media not all{:root:not([data-theme="light"]){
+  --bg:#2b211a;--ink:#f3e9d8;--line:#f3e9d8;--paper:#3a2d24;
+  --kraft:#8a6a49;--kraft-d:#6e5239;--matcha:#56703f;--matcha-d:#a9c18f;--blue:#3e5c73;--blue-d:#9cc6de;--blue-l:#4a6d86;}}
+:root[data-theme="off"]{--bg:#2b211a;--ink:#f3e9d8;--line:#f3e9d8;--paper:#3a2d24;--kraft:#8a6a49;--kraft-d:#6e5239;--matcha:#56703f;--matcha-d:#a9c18f;--blue:#3e5c73;--blue-d:#9cc6de;--blue-l:#4a6d86}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--blue-d) 1.2px,transparent 1.4px);background-size:26px 26px;color:var(--ink);font:400 1.05rem/1.55 Fredoka,"Trebuchet MS",sans-serif;min-height:100vh}
+h1,h2,h3{font-weight:600;line-height:1.2;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:1.2rem 1.2rem 3rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--matcha-d);outline-offset:3px}
+
+/* buttons: one style everywhere */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1.3rem;border:var(--bw) solid var(--line);border-radius:999px;background:var(--matcha);color:var(--ink);font:600 1rem Fredoka,sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--line)}
+.btn.blue{background:var(--blue)}.btn.cream{background:var(--paper)}
+
+/* location bar - aligned to top left */
+.where{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:var(--bw) solid var(--line);padding:.7rem 1.2rem;padding-top:calc(.7rem + env(safe-area-inset-top,0px));margin:calc(-1 * env(safe-area-inset-top,0px)) 0 0}
+.where-in{display:flex;gap:.7rem;align-items:center;justify-content:flex-start}
+.crumb{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-weight:500}
+.crumb b{font-weight:600}
+.crumb .you{background:var(--matcha);border:var(--bw) solid var(--line);border-radius:999px;padding:.05rem .7rem}
+.dd{position:relative}
+.arrow{display:grid;place-items:center;width:34px;height:34px;padding:0;border:var(--bw) solid var(--line);border-radius:50%;background:var(--blue);color:var(--ink);box-shadow:0 3px 0 var(--line);cursor:pointer}
+.arrow svg{transition:transform .25s}
+.dd:hover .arrow svg,.dd.on .arrow svg{transform:rotate(180deg)}
+.menu{display:none;position:absolute;top:calc(100% + 16px);left:0;width:min(340px,86vw);background:var(--paper);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:0 4px 0 var(--line);padding:.9rem}
+.menu::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
+.dd:hover .menu,.dd.on .menu{display:block}
+.menu h2{font-size:1.05rem}
+.chip{display:flex;justify-content:space-between;gap:.6rem;align-items:center;margin-top:.45rem;padding:.35rem .9rem;border:var(--bw) solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:.95rem;font-weight:500}
+.chip:hover{background:var(--blue)}
+.chip[aria-current="page"]{background:var(--matcha);font-weight:600}
+.chip[aria-current="page"]::after{content:"You are here";font-size:.75rem;font-weight:500}
+
+.page{display:none}.page.on{display:block}
+.head{text-align:center;margin:2rem 0 1.2rem}
+.head h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+.head p{margin:.4rem 0 0;font-family:Caveat,cursive;font-size:1.6rem;color:var(--matcha-d)}
+
+/* HOME: folder */
+.stage{--ar:1.5;--vis:.45;--w:max(280px,min(640px,94vw,calc((100svh - 240px) * var(--ar))));--h:calc(var(--w) / var(--ar));width:var(--w);height:calc(var(--h) + 34px);position:absolute;left:50%;margin-left:calc(var(--w) / -2);z-index:1;bottom:calc(50% - (var(--h) + 34px) / 2 - 24px);transition:bottom .9s cubic-bezier(.6,0,.2,1)}
+.stage.open{bottom:calc(var(--h) * (1 - var(--vis)) * -1)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;position:absolute;left:4%;right:4%;bottom:calc(100% + 60px)}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;min-height:170px;padding:1rem;border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:0 4px 0 var(--line);text-decoration:none;background:var(--paper);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(190px) scale(.9);transition:transform .55s cubic-bezier(.2,1.2,.4,1),opacity .35s,visibility .55s}
+.card h2{font-size:1.1rem}
+.card .btn{padding:.3rem .8rem;font-size:.85rem;box-shadow:0 3px 0 var(--line);align-self:flex-start;background:var(--paper)}
+.card:nth-child(1){background:var(--kraft)}.card:nth-child(2){background:var(--matcha)}.card:nth-child(3){background:var(--blue-l)}.card:nth-child(4){background:var(--kraft)}
+.cards .card{opacity:0;transform:translateY(calc(var(--h) - 130px));transition:transform .9s cubic-bezier(.2,1,.3,1),opacity .3s,visibility 0s .9s}
+.open .cards .card{opacity:1;visibility:visible;pointer-events:auto;transition:transform .9s cubic-bezier(.2,1,.3,1),opacity .3s}
+.sheet{transition:opacity .3s}.open .sheet{opacity:0}.open .tg{display:none}
+.open .card:nth-child(1){transform:translateY(0) rotate(-3deg)}.open .card:nth-child(2){transform:translateY(-8px) rotate(-1deg);transition-delay:.08s}
+.open .card:nth-child(3){transform:translateY(-8px) rotate(1deg);transition-delay:.16s}.open .card:nth-child(4){transform:translateY(0) rotate(3deg);transition-delay:.24s}
+.open .card:hover{transform:translateY(-14px) rotate(0)}
+
+.folder{position:absolute;left:0;top:34px;width:100%;aspect-ratio:var(--ar);cursor:pointer}
+.f-back{position:absolute;inset:0;background:var(--kraft-d);border:var(--bw) solid var(--line);border-radius:var(--r);z-index:1}
+.f-back::before{content:"";position:absolute;top:calc(-1 * (22px + var(--bw)));right:9%;width:30%;height:24px;background:var(--kraft-d);border:var(--bw) solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}
+.sheet{position:absolute;left:5%;right:5%;top:2%;height:30%;border:var(--bw) solid var(--line);border-radius:12px;z-index:1}
+.sheet.a{background:var(--matcha);transform:rotate(-1.5deg)}.sheet.b{background:var(--blue);transform:rotate(1deg);top:5%}
+
+.f-front{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  top:15%;
+  background:var(--kraft);
+  border:var(--bw) solid var(--line);
+  border-radius:var(--r);
+  box-shadow:0 6px 0 var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.1rem;
+  text-align:center;
+  padding:1.4rem 34% 1.2rem 6%;
+  z-index:3;
+}
+
+.f-front .lab{
+  position:relative;
+  display:inline-flex;
+  align-items:baseline;
+  font-family:"Instrument Sans","Trebuchet MS",sans-serif;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  font-size:clamp(2.1rem,4.6vw,3.6rem);
+  line-height:1;
+  white-space:nowrap;
+  margin-top:0.7em;
+  color:var(--ink);
+}
+
+.lab .my{
+  position:absolute;
+  left:0.05em;
+  top:-0.85em;
+  font-family:"Caveat",cursive;
+  font-weight:600;
+  font-size:0.62em;
+  line-height:1;
+  letter-spacing:0;
+  color:var(--paper);
+  text-shadow:0 2px 0 var(--line);
+  transform:rotate(-7deg);
+}
+
+.lab .big{
+  font-size:1.22em;
+  line-height:0.9;
+  margin-right:0.02em;
+  letter-spacing:-0.03em;
+}
+
+.polaroid{position:absolute;top:-9%;right:6%;width:27%;padding:7px 7px 34px;background:repeating-linear-gradient(to bottom,var(--paper) 0 15px,var(--blue) 15px 16px);border:var(--bw) solid var(--line);border-radius:12px;transform:rotate(5deg);box-shadow:0 4px 0 var(--line)}
+.polaroid .ph{aspect-ratio:3/4}
+.polaroid .polaroid-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;border:var(--bw) solid var(--line);border-radius:8px;display:block}
+.clip{position:absolute;top:-26px;left:50%;width:30px;height:60px;margin-left:-22px;transform:rotate(-8deg);pointer-events:none}
+.tgwrap{display:flex;justify-content:center;margin-top:1.6rem}
+.hint{text-align:center;margin-top:1rem;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem}
+
+/* image placeholders: click one to preview a picture */
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;width:100%;min-height:80px;padding:.5rem;text-align:center;font-size:.8rem;line-height:1.25;color:var(--ink);background:color-mix(in srgb,var(--blue) 55%,transparent) center/cover no-repeat;border:2px dashed var(--blue-d);border-radius:10px;cursor:pointer;overflow:hidden}
+.ph::before{content:"+";font:600 1.5rem/1 Fredoka,sans-serif}
+.ph.has span,.ph.has::before{display:none}.ph.has{border-style:solid}
+
+/* inner pages */
+.panel{background:var(--paper);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:0 4px 0 var(--line);padding:1.4rem}
+.grid{display:grid;gap:1.2rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.panel h2{font-size:1.4rem;margin-bottom:.6rem}
+.panel h3{font-size:1.15rem}
+.panel .ph{margin-bottom:.9rem}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem}
+dt{font-weight:600}dd{margin:0}
+.tag{display:inline-block;background:var(--matcha);border:var(--bw) solid var(--line);border-radius:999px;padding:0 .7rem;font-size:.85rem;font-weight:500;margin-bottom:.5rem}
+.tag.blue{background:var(--blue)}.tag.kraft{background:var(--kraft)}
+.meta{margin:.1rem 0 .5rem;font-weight:500;color:var(--matcha-d)}
+.nav{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;margin-top:2rem}
+.big-ph{min-height:200px}
+.tall{aspect-ratio:3/4}
+
+/* portrait photo sizing on Personal page */
+.portrait-panel{padding:0;overflow:hidden;display:flex}
+.portrait-img{width:100%;height:100%;min-height:320px;max-height:420px;object-fit:cover;object-position:top center;display:block}
+
+#p-home.on{position:fixed;left:0;right:0;top:var(--hh,60px);bottom:0;overflow:hidden;z-index:1;margin:0}
+html.is-home,html.is-home body{overflow:hidden;height:100%}
+#p-home .head{margin:.9rem 0 0}#p-home .head h1{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+
+@media (max-width:700px){
+  .f-front .lab{font-size:clamp(1.65rem,6.2vw,2.2rem);margin-top:.65em}
+  .f-front{padding:.9rem 33% .8rem 4%;gap:.75rem}
+  .f-front .tg{padding:.4rem 1rem;font-size:.9rem}
+}
+@media (max-width:620px){
+  .cards{grid-template-columns:repeat(2,1fr);bottom:calc(100% - 10px)}
+  .card{min-height:120px}
+  .open .card:nth-child(n){transform:translateY(0) rotate(0)}
+  .stage{--ar:1.25;--vis:.5}
+  dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="where">
+  <div class="where-in">
+    <nav class="crumb" aria-label="You are here">
+      <a href="#home" id="c-home">Home</a>
+      <span id="c-sep" aria-hidden="true">&gt;</span>
+      <b class="you" id="c-now" aria-current="page">Home</b>
+    </nav>
+    <div class="dd" id="dd">
+      <button class="arrow" id="arrow" type="button" title="Show where you are" aria-expanded="false" aria-label="Show the full map of where you are">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
+      </button>
+      <div class="menu" id="menu">
+        <h2>Where am i?</h2>
+        <a class="chip" href="#home">Home</a>
+        <a class="chip" href="#personal">Personal and contact details</a>
+        <a class="chip" href="#academic">Academic history</a>
+        <a class="chip" href="#work">Work produced</a>
+        <a class="chip" href="#qualities">Personal qualities</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page on" id="p-home">
+  <div class="head">
+    <h1>Nor Nadhirah’s Portfolio</h1>
+    <p>a little folder all about me</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="cards">
+      <a class="card" href="#personal"><h2>Personal and contact details</h2><span class="btn">Open page</span></a>
+      <a class="card" href="#academic"><h2>Academic history</h2><span class="btn">Open page</span></a>
+      <a class="card" href="#work"><h2>Work produced</h2><span class="btn">Open page</span></a>
+      <a class="card" href="#qualities"><h2>Personal qualities</h2><span class="btn">Open page</span></a>
+    </div>
+    <div class="folder">
+      <div class="f-back"></div>
+      <div class="sheet a"></div><div class="sheet b"></div>
+      <div class="f-front">
+        <div class="polaroid">
+          <svg class="clip" viewBox="0 0 30 60" fill="none" stroke="var(--matcha-d)" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M8 48V12a7 7 0 0 1 14 0v38a4.5 4.5 0 0 1-9 0V18"/></svg>
+          <img src="Pictures/My Picture.jpeg" alt="Portrait of Nor Nadhirah" class="polaroid-img">
+        </div>
+        <div class="lab"><span class="am my">My</span><span class="am big">P</span>ortfolio</div>
+        <button class="btn blue tg" id="toggle" type="button" aria-expanded="false">Open the folder</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL -->
+<section class="page" id="p-personal">
+  <div class="head"><h1>Personal and contact details</h1><p>hello, nice to meet you</p></div>
+  <div class="grid g2">
+    <div class="panel portrait-panel">
+      <img src="Pictures/My Picture.jpeg" alt="Portrait of Nor Nadhirah" class="portrait-img">
+    </div>
+    <div class="panel">
+      <h2>About me</h2>
+      <dl>
+        <dt>Full name</dt><dd>Nor Nadhirah Binti Mazelan</dd>
+        <dt>Date of birth</dt><dd>18/03/2005</dd>
+        <dt>Location</dt><dd>Sungai Rambai, Melaka</dd>
+        <dt>Email</dt><dd>nornadhirah03@gmail.com</dd>
+        <dt>Phone</dt><dd>+60 16 253 3635</dd>
+      </dl>
+      <div class="links">
+        <a class="btn blue" href="https://www.linkedin.com/in/nor-nadhirah-mazelan-6b0120389" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn blue" href="https://github.com/nornadhirah03" target="_blank" rel="noopener">Github</a>
+        <a class="btn" href="mailto:nornadhirah03@gmail.com">Send me an email</a>
+      </div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:1.2rem"><h2>A short introduction</h2><p style="margin:0">Software Engineering undergraduate at UTeM with a strong foundation in full-stack web, mobile, and desktop application development. Experienced in building practical systems using Java, Python, Kotlin, and SQL, alongside conducting automated end-to-end testing with Cypress. Proven ability to collaborate effectively in agile team environments, taking projects from initial system design and requirements specification through to deployment. Passionate about writing clean, maintainable code and solving real-world problems through intuitive, user-centered software.</p></div>
+  <div class="nav"><a class="btn cream" href="#home">Back to the folder</a><a class="btn" href="#academic">Next page: Academic history</a></div>
+</section>
+
+<!-- ACADEMIC -->
+<section class="page" id="p-academic">
+  <div class="head"><h1>Academic history</h1><p>where I have studied</p></div>
+  <div class="grid">
+    <div class="panel grid g2" style="align-items:center;grid-template-columns:minmax(120px,200px) 1fr">
+      <img src="Pictures/logoutem.webp" alt="UTeM logo" style="width:100%;max-height:140px;object-fit:contain;border-radius:10px;display:block">
+      <div><span class="tag">Current</span><h3>Bachelor of Computer Science (Software Development)</h3><p class="meta">Universiti Teknikal Malaysia Melaka (UTeM) · 2024 to Present</p><p style="margin:0">Major: Software Development, CGPA: 3.66, Logistic EXCO for TUAH Volunteer Team.</p></div>
+    </div>
+    <div class="panel grid g2" style="align-items:center;grid-template-columns:minmax(120px,200px) 1fr">
+      <img src="Pictures/kmmlogo.png" alt="KMM logo" style="width:100%;max-height:140px;object-fit:contain;border-radius:10px;display:block">
+      <div><span class="tag blue">Completed</span><h3>Foundation / Matriculation</h3><p class="meta">Kolej Matrikulasi Melaka (KMM) · 2023 to 2024</p><p style="margin:0">Results: 3.89, Subject: Biology, Chemistry, Mathematics, Science Computer.]</p></div>
+    </div>
+    <div class="panel grid g2" style="align-items:center;grid-template-columns:minmax(120px,200px) 1fr">
+      <img src="Pictures/mrsmlogo.jpg" alt="MRSM logo" style="width:100%;max-height:140px;object-fit:contain;border-radius:10px;display:block">
+      <div><span class="tag blue">Completed</span><h3>SPM</h3><p class="meta">MRSM · 2021 to 2022</p><p style="margin:0">[Results: 5A1B3C, Science stream, Student Care Exco.]</p></div>
+    </div>
+  </div>
+  <div class="nav"><a class="btn cream" href="#personal">Previous page: Personal and contact details</a><a class="btn" href="#work">Next page: Work produced</a></div>
+</section>
+
+<!-- WORK -->
+<section class="page" id="p-work">
+  <div class="head"><h1>Work produced</h1><p>things I have made</p></div>
+  <div class="grid g3">
+    <article class="panel">
+      <!-- Replace src="Pictures/smartcampus-connect.png" with your project screenshot path -->
+      <img src="Pictures/smartcampus.jpg" alt="SmartCampus Connect preview" style="width:100%;height:200px;object-fit:cover;border-radius:10px;display:block;margin-bottom:.9rem">
+      <span class="tag">Web / Campus Platform</span>
+      <h3>SmartCampus Connect</h3>
+      <p class="meta">2026 · Developer</p>
+      <p style="margin:0 0 1rem">Developed a centralized campus platform connecting students with university updates, resources, and peer collaboration tools through a clean, responsive interface.</p>
+      <a class="btn blue" href="https://github.com/txrou2004-crypto/smartcampus-connect-" target="_blank" rel="noopener noreferrer">Github</a>
+    </article>
+    <article class="panel">
+      <!-- Replace src="Pictures/blood-donation-system.png" with your project screenshot path -->
+      <img src="Pictures/bloodbank.jpg" alt="Blood Donation Matching System preview" style="width:100%;height:200px;object-fit:cover;border-radius:10px;display:block;margin-bottom:.9rem">
+      <span class="tag blue">Desktop / Database</span>
+      <h3>Blood Donation Matching System</h3>
+      <p class="meta">2025 – 2026 · Developer</p>
+      <p style="margin:0 0 1rem">Built a C++ and MySQL blood bank management system featuring automated ABO/Rh compatibility matching, low-stock inventory alerts, and HTML financial reporting.</p>
+      <a class="btn blue" href="https://github.com/nornadhirah03/Blood-Donation-Matching-System" target="_blank" rel="noopener noreferrer">Github</a>
+    </article>
+    <article class="panel">
+      <!-- Replace src="Pictures/club-expense-tracker.png" with your project screenshot path -->
+      <img src="Pictures/clubexpense.jpg" alt="Club Expense Tracking System preview" style="width:100%;height:200px;object-fit:cover;border-radius:10px;display:block;margin-bottom:.9rem">
+      <span class="tag kraft">Finance / Web App</span>
+      <h3>Club Expense Tracking System</h3>
+      <p class="meta">2026 · Developer</p>
+      <p style="margin:0 0 1rem">Created a financial management system for student clubs to record income and expenses, categorize event budgets, and generate clear spending summaries.</p>
+      <a class="btn blue" href="https://github.com/nornadhirah03/Club-Expenses-Tracker" target="_blank" rel="noopener noreferrer">Github</a>
+    </article>
+  </div>
+  <div class="nav"><a class="btn cream" href="#academic">Previous page: Academic history</a><a class="btn" href="#qualities">Next page: Personal qualities</a></div>
+</section>
+<!-- QUALITIES -->
+<section class="page" id="p-qualities">
+  <div class="head"><h1>Personal qualities</h1><p>skills &amp; strengths I bring along</p></div>
+  <div class="grid g2">
+    <article class="panel">
+      <img src="Pictures/skills-language.png" alt="Multi-language development" style="width:100%;height:165px;object-fit:contain;background:#ffffff;padding:.6rem;border:var(--bw) solid var(--line);border-radius:12px;display:block;margin-bottom:.9rem">
+      <span class="tag">Technical</span>
+      <h3>Multi-Language Development</h3>
+      <p style="margin:.3rem 0 0">Experienced in building desktop, web, and native mobile applications using Java, C++, Python, Kotlin, and Android Studio.</p>
+    </article>
+    <article class="panel">
+      <img src="Pictures/skills-teamwork.png" alt="Team collaboration" style="width:100%;height:165px;object-fit:contain;background:#ffffff;padding:.6rem;border:var(--bw) solid var(--line);border-radius:12px;display:block;margin-bottom:.9rem">
+      <span class="tag blue">Collaboration</span>
+      <h3>Teamwork &amp; Communication</h3>
+      <p style="margin:.3rem 0 0">Proven ability to collaborate across multi-person software teams, coordinating system requirements, GitHub repositories, and group deliverables smoothly.</p>
+    </article>
+    <article class="panel">
+      <img src="Pictures/Jira.png" alt="Agile project tracking with Jira" style="width:100%;height:165px;object-fit:contain;background:#ffffff;padding:.6rem;border:var(--bw) solid var(--line);border-radius:12px;display:block;margin-bottom:.9rem">
+      <span class="tag kraft">Workflow</span>
+      <h3>Agile Project Tracking with Jira</h3>
+      <p style="margin:.3rem 0 0">Comfortable organizing sprints, breaking down user stories, and tracking issue progress in Atlassian Jira to keep development milestones on schedule.</p>
+    </article>
+    <article class="panel">
+      <img src="Pictures/skills-testing.png" alt="Software testing and quality assurance" style="width:100%;height:165px;object-fit:contain;background:#ffffff;padding:.6rem;border:var(--bw) solid var(--line);border-radius:12px;display:block;margin-bottom:.9rem">
+      <span class="tag">Quality</span>
+      <h3>Software Testing &amp; Debugging</h3>
+      <p style="margin:.3rem 0 0">Detail-oriented in verifying application reliability through automated end-to-end testing with Cypress, structured test cases, and systematic debugging.</p>
+    </article>
+  </div>
+  <div class="nav"><a class="btn cream" href="#work">Previous page: Work produced</a><a class="btn" href="#home">Return to the folder</a></div>
+</section>
+</main>
+
+<script>
+(function(){
+  var names={home:"Home",personal:"Personal and contact details",academic:"Academic history",work:"Work produced",qualities:"Personal qualities"};
+  var stage=document.getElementById("stage"),tg=document.getElementById("toggle");
+  function setOpen(o){
+    stage.classList.toggle("open",o);
+    tg.setAttribute("aria-expanded",o);
+  }
+  tg.addEventListener("click",function(e){e.stopPropagation();setOpen(true)});
+  document.querySelector(".folder").addEventListener("click",function(e){if(!e.target.closest(".ph"))setOpen(!stage.classList.contains("open"))});
+  function route(){
+    var h=location.hash.slice(1);if(!names[h])h="home";
+    Object.keys(names).forEach(function(k){document.getElementById("p-"+k).classList.toggle("on",k===h)});
+    document.getElementById("c-now").textContent=names[h];
+    document.getElementById("c-sep").style.display=document.getElementById("c-home").style.display=h==="home"?"none":"";
+    document.querySelectorAll(".chip").forEach(function(c){
+      if(c.getAttribute("href")==="#"+h)c.setAttribute("aria-current","page");else c.removeAttribute("aria-current");
+    });
+    document.documentElement.classList.toggle("is-home",h==="home");setHH();window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);route();
+  var dd=document.getElementById("dd"),ar=document.getElementById("arrow");
+  function closeDd(){dd.classList.remove("on");ar.setAttribute("aria-expanded","false")}
+  ar.addEventListener("click",function(){var o=!dd.classList.contains("on");dd.classList.toggle("on",o);ar.setAttribute("aria-expanded",o)});
+  dd.addEventListener("mouseleave",closeDd);
+  document.addEventListener("click",function(e){if(!dd.contains(e.target))closeDd()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDd()});
+  window.addEventListener("hashchange",closeDd);
+  function setHH(){document.documentElement.style.setProperty("--hh",document.querySelector(".where").offsetHeight+"px")}
+  window.addEventListener("resize",setHH);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setHH);
+
+  /* image placeholders: click to preview a picture (kept in memory only) */
+  var inp=document.createElement("input");inp.type="file";inp.accept="image/*";var tgt;
+  document.addEventListener("click",function(e){var p=e.target.closest(".ph");if(p){tgt=p;inp.click()}});
+  document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ph")){e.preventDefault();e.target.click()}});
+  inp.addEventListener("change",function(){
+    var f=inp.files[0];if(!f||!tgt)return;
+    var r=new FileReader();r.onload=function(){tgt.style.backgroundImage="url("+r.result+")";tgt.classList.add("has")};
+    r.readAsDataURL(f);inp.value="";
+  });
+})();
+</script>
+</body>
+</html>
